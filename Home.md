@@ -19,3 +19,4 @@ Install using `setup.py` to satisfy all python dependencies.
 sudo python setup.py install
 ```
 Because of a bug with `python-dateutil` package, you might get permission error for some `dateutil` file called `requires.txt` when use Yowsup (see [this bug report](https://bugs.launchpad.net/dateutil/+bug/1243202)) to fix you'll need to chmod 644 that file.
+
