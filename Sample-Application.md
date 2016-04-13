@@ -25,7 +25,7 @@ For a project to use Yowsup, it needs to integrate itself as a layer in the Yows
 
 #### layer.py I
 
-Because we know the layer is going to placed in the stack directly above the protocol layers, we know it's going to receive data of type ProtocolEntity. However, since we are only looking for incoming messages, we can filter those by checking return value for 'protocolEntity.getTag()` method. And then we let the 'onMessage' method take over.
+Because we know the layer is going to be placed in the stack directly above the protocol layers, we know it's going to receive data of type ProtocolEntity. However, since we are only looking for incoming messages, we can filter those by checking the return value of 'protocolEntity.getTag()`. And then we let the 'onMessage' method take over.
 
 To send the message back we create a TextMessageProtocolEntity object and send it to the layer below using 'toLower' method.
 
@@ -142,11 +142,12 @@ This is the code that will initialize the stack with the new EchoLayer on top.
 
 #### run.py I
 
-Here we create the stack and manually including all layers. For description of what each layer does, see [layers description](https://github.com/tgalal/yowsup/wiki/Architecture#yownetworklayer). For the protocol layers,
-our EchoLayer is interested only in Authentication (YowAuthenticationrotocolLayer), sending and receiving text messages (YowMessagesProtocolLayer), sending and receiving receipts (YowReceiptProtocolLayer) and sending Acks for receipts (YowAckLayer). If we were interested for example in media message, we would have added YowMediaProtocolLayer.
+Here we create the stack and we manually include all layers. For a description of what each layer does, see [layers description](https://github.com/tgalal/yowsup/wiki/Architecture#yownetworklayer). For the protocol layers,
+our EchoLayer is interested only in Authentication (YowAuthenticationrotocolLayer), sending and receiving text messages (YowMessagesProtocolLayer), sending and receiving receipts (YowReceiptProtocolLayer) and sending Acks for receipts (YowAckLayer). If we were interested for example in media messages, we would have added YowMediaProtocolLayer.
 
 ```python
 from layer import EchoLayer
+
 from yowsup.layers                             import YowParallelLayer
 from yowsup.layers.auth                        import YowCryptLayer, YowAuthenticationProtocolLayer
 from yowsup.layers.coder                       import YowCoderLayer
@@ -162,30 +163,28 @@ from yowsup.layers.axolotl                     import YowAxolotlLayer
 from yowsup.env                                import YowsupEnv
 
 
+CREDENTIALS = ("phone", "password")  # replace with your phone and password
 
-CREDENTIALS = ("phone", "password") # replace with your phone and password
-
-if __name__==  "__main__":
+if __name__ == "__main__":
     layers = (
-            EchoLayer,
-            YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer]),
-            YowAxolotlLayer,
-            YowCoderLayer,
-            YowCryptLayer,
-            YowStanzaRegulator,
-            YowNetworkLayer
-        )
+        EchoLayer,
+        YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer]),
+        YowAxolotlLayer,
+        YowCoderLayer,
+        YowCryptLayer,
+        YowStanzaRegulator,
+        YowNetworkLayer
+    )
 
     stack = YowStack(layers)
-    stack.setProp(YowAuthenticationProtocolLayer.PROP_CREDENTIALS, CREDENTIALS)         #setting credentials
-    stack.setProp(YowNetworkLayer.PROP_ENDPOINT, YowConstants.ENDPOINTS[0])    #whatsapp server address
-    stack.setProp(YowCoderLayer.PROP_DOMAIN, YowConstants.DOMAIN)              
-    stack.setProp(YowCoderLayer.PROP_RESOURCE, YowsupEnv.getCurrent().getResource())          #info about us as WhatsApp client
+    stack.setProp(YowAuthenticationProtocolLayer.PROP_CREDENTIALS, CREDENTIALS)  # setting credentials
+    stack.setProp(YowNetworkLayer.PROP_ENDPOINT, YowConstants.ENDPOINTS[0])  # whatsapp server address
+    stack.setProp(YowCoderLayer.PROP_DOMAIN, YowConstants.DOMAIN)
+    stack.setProp(YowCoderLayer.PROP_RESOURCE, YowsupEnv.getCurrent().getResource())  # info about us as WhatsApp client
 
-    stack.broadcastEvent(YowLayerEvent(YowNetworkLayer.EVENT_STATE_CONNECT))   #sending the connect signal
+    stack.broadcastEvent(YowLayerEvent(YowNetworkLayer.EVENT_STATE_CONNECT))  # sending the connect signal
 
-    stack.loop() #this is the program mainloop
-
+    stack.loop()  # this is the main program loop
 ```
 
 #### run.py II
@@ -214,7 +213,8 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
         EchoLayer,
-        YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer]),YowAxolotlLayer
+        YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer,
+                          YowAckProtocolLayer]), YowAxolotlLayer
     ) + YOWSUP_CORE_LAYERS
 
     stack = YowStack(layers)
