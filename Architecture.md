@@ -127,14 +127,12 @@ Please note that, for you to actually be able to send and receive specific type 
 
 Yowsup stack also supports parallel layers. That is, several layers at the same level in the stack, all getting the same exact data from the layer above and below. In Yowsup, protocol layers are placed in parallel, so the final stack becomes something similar to this:
 
+```
 YowAuthenticatorLayer, YowMessagesProtocolLayer, YowGroupsProtocolLayer, YowReceiptProtocolLayer, YowPresenceProtocolLayer ..etc
 YowCoderLayer
 YowCryptLayer
 YowStanzaRegulatorLayer
 YowNetworklayer
+```
 
-In this scenario, the list of layers at the same level:
-
-```(YowAuthenticatorLayer, YowMessagesProtocolLayer, YowGroupsProtocolLayer, YowReceiptProtocolLayer, YowPresenceProtocolLayer)```
-
-are all getting the exact data from `YowCoderLayer`, which is an instance of `ProtocolTreeNode`, and transforming it into an instance of some subclass of `ProtocolEntity`. Each layer is responsible for its own set of stanza types and transforming it into some `ProtocolEntity`. They are all also getting the same `ProtocolEntity` instance from the layer above and they're responsible for transforming into a `ProtocolTreeNode`, the format accepted by the `YowCoderLayer` below.
+In this scenario, the list of layers at the same level -- `YowAuthenticatorLayer`, `YowMessagesProtocolLayer`, `YowGroupsProtocolLayer`, `YowReceiptProtocolLayer`, and `YowPresenceProtocolLayer` -- are all getting the exact data from `YowCoderLayer`, which is an instance of `ProtocolTreeNode`, and transforming it into an instance of some subclass of `ProtocolEntity`. Each layer is responsible for its own set of stanza types and transforming it into some `ProtocolEntity`. They are all also getting the same `ProtocolEntity` instance from the layer above and they're responsible for transforming into a `ProtocolTreeNode`, the format accepted by the `YowCoderLayer` below.
