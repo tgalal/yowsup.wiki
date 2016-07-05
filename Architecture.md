@@ -5,8 +5,9 @@
 ![alt core_stack](http://imageshack.com/a/img661/7022/oAur1d.png)
 
 
-A running Yowsup app is a stack of several layers. The previous figure is a breakdown of the core Yowsup Stack. A layer is a bidirectional channel that usually transforms the data passing through it before passing it to underlying or the above layer.
-Before analyzing the above stack, here is a few things you should get introduced to first:
+A running Yowsup app is a stack of several layers. The previous figure is a breakdown of the core Yowsup stack. A layer is a bidirectional channel that transforms the data passing through it before passing it to underlying or the above layer.
+Before analyzing the above stack, here are a few things you should get introduced to first:
+
 
 ##### YowLayer
 
@@ -26,12 +27,13 @@ class PassthroughLayer(YowLayer):
 ###### YowLayerEvent
 
 YowLayers also are able to send and receive events to and from other layers.
+
 ```python
 self.emitEvent(YowLayerEvent)  # sends event to upper layers
 self.broadcastEvent(YowLayerEvent)  # sends event to lower layers
 ```
 
-To handle events in one layer, you need to implement the onEvent method in that layer:
+To handle events in one layer, you need to implement the `onEvent` method in that layer:
 
 ```python
 class PassthroughLayer(YowLayer):
@@ -47,15 +49,18 @@ class PassthroughLayer(YowLayer):
             return True  # if you return `True`, the event will not propagate any further
 ```
 
-Now let's analyze the stack in the figure
+Now let's analyze the stack in the figure.
+
 
 ##### YowNetworkLayer
 
 Responsible for reading incoming data from the server, and writing data to it. It expects data from `YowStanzaRegulatorLayer` of type `bytearray`.
 
+
 ##### YowStanzaRegulatorLayer
 
 This layer buffers the data it gets from `YowNetworkLayer` until it has enough bytes to form a stanza. And then it passes to `YowCryptLayer` bytearray containing bytes representing exactly 1 stanza at a time. For data coming from `YowCryptLayer` it just passes them through to `YowNetworkLayer` without any alteration
+
 
 ##### YowCryptLayer
 
@@ -68,25 +73,30 @@ Data arriving at `YowCoderLayer` from the bottom `YowCryptLayer` is decrypted da
 
 `YowCoderLayer` also expects to get from whatever layers placed on top of it an instance of `ProtocolTreeNode`. And then it takes care of transforming it to bytes before passing it downwards to `YowCryptLayer`.
 
+
 ### Special Layer types:
 
 While general layers should just subclass `YowLayer`, there are also cases where a group of layers share similar functionality. In such cases it is useful to extend the following more specific `YowLayer` subclasses:
 
+
 #### YowProtocolLayer
 
-A protocol layer in Yowsup that expects `ProtocolTreeNode` from the layer below, and transmits an instance of `ProtocolEntity` to the layer above. `YowProtocolLayer` just adds convencience methods for any layer which follows this pattern. Therefore they should subclass `YowProtocolLayer` instead of `YowLayer`.
+A protocol layer in Yowsup that expects `ProtocolTreeNode` from the layer below, and transmits an instance of `ProtocolEntity` to the layer above. `YowProtocolLayer` adds convencience methods for any layer which follows this pattern. Therefore they should subclass `YowProtocolLayer` instead of `YowLayer`.
+
 
 ##### ProtocolEntity
 
 A protocol entity is a mapping from the generic `ProtocolTreeNode` XML representation to a real object with attributes representing the stanza.
 
-For example, `TextMessageProtocolEntity` provides you with methods like `getBody` that directy returns the message body instance of getting your hands dirty with XML nodes traversing.
+For example, `TextMessageProtocolEntity` provides you with methods like `getBody` that directy returns the message body instance for getting your hands dirty with XML nodes traversing.
 
-For each type of an XML stanza there should implemented an associated `ProtocolEntity` subclass.
+For each type of an XML stanza there should be implemented an associated `ProtocolEntity` subclass.
+
 
 #### YowInterfaceLayer
 
 A `YowInterfaceLayer` layer is a layer that expects to receive an instance of `ProtocolEntity` from below. Subclassing `YowInterfaceLayer` will provide you with convenience methods like `connect`, `disconnect`, and others. A `YowInterfaceLayer` is what you usually need to implement to integrate Yowsup in any project.
+
 
 ##### @ProtocolEntityCallback(str)
 
@@ -101,19 +111,21 @@ def onMessage(messageProtocolEntity):
 This basically means, whenever your layer receives data (instances of `ProtocolEntity`), if this object's `getTag` method returned "message", the `onMessage` method will be automatically invoked with this object passed as an argument.
 
 So as "message" is basically the value returned by a `protocolEntity.getTag()`, those are the other main possible values as well:
- - message (for both text and media messages)
- - iq
- - ib
- - notification
- - presence
- - receipt
- - ack
 
-Please note that, for you to actually be able to send and receive specific type of data, notification for example, the associated `YowNotificationsProtocolLayer` must exist in your stack.
+- message (for both text and media messages)
+- iq
+- ib
+- notification
+- presence
+- receipt
+- ack
+
+Please note that, for you to actually be able to send and receive specific type of data -- notification for example -- the associated `YowNotificationsProtocolLayer` must exist in your stack.
+
 
 ### Parallel Layers
 
-Yowsup stack also supports a parallel layers. That is, several layers at the same level in the stack, all getting the same exact data from the layer above and below. In Yowsup, protocol layers are placed in parallel, so the final stack becomes something similar to this:
+Yowsup stack also supports parallel layers. That is, several layers at the same level in the stack, all getting the same exact data from the layer above and below. In Yowsup, protocol layers are placed in parallel, so the final stack becomes something similar to this:
 
 YowAuthenticatorLayer, YowMessagesProtocolLayer, YowGroupsProtocolLayer, YowReceiptProtocolLayer, YowPresenceProtocolLayer ..etc
 YowCoderLayer
