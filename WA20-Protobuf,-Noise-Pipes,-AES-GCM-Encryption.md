@@ -1,3 +1,4 @@
+<
 message ClientPayload {
 	enum ClientFeature {
 		NONE = 0;
@@ -103,3 +104,4 @@ message NoiseCertificate {
 		required bytes key = 5;
 	}
 }
+>
