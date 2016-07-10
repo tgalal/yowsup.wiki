@@ -41,7 +41,7 @@ message ClientPayload {
 			optional int32 quaternary = 4;
 		}
 		
-		optional Platform platform = 1 [default = ANDROID];
+		optional Platform platform = 1 \[default = ANDROID\];
 		required AppVersion appVersion = 2;
 		required string mcc = 3;
 		required string mnc = 4;
@@ -50,7 +50,7 @@ message ClientPayload {
 		required string device = 7;
 		required string osBuildNumber = 8;
 		required string phoneId = 9;
-		optional ReleaseChannel releaseChannel = 10 [default = RELEASE];
+		optional ReleaseChannel releaseChannel = 10 \[default = RELEASE\];
 		required string localeLanguageIso6391_ = 11;
 		required string localeCountryIso31661Alpha2 = 12;
 		
