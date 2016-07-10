@@ -1,11 +1,7 @@
-WA20 Payload Protobuf
-
 message ClientPayload {
-	
 	enum ClientFeature {
 		NONE = 0;
 	}
-	
 	required int64 username = 1;
 	optional bytes legacyPassword = 2;
 	required bool passive = 3;
@@ -53,9 +49,7 @@ message ClientPayload {
 		optional ReleaseChannel releaseChannel = 10 \[default = RELEASE\];
 		required string localeLanguageIso6391_ = 11;
 		required string localeCountryIso31661Alpha2 = 12;
-		
 	}
-	
 	message WebInfo {
 		optional string refToken = 1;
 		optional string version = 2;
@@ -73,9 +67,7 @@ message ClientPayload {
 			optional bool supportsE2EDocument = 9;
 		}
 	}
-	
 }
-
 message HandshakeMessage {
 	message ClientHello {
 		optional bytes ephemeral = 1;
@@ -99,7 +91,6 @@ message HandshakeMessage {
 	optional ClientFinish clientFinish = 4;
 	
 }
-
 message NoiseCertificate {
 	required bytes details = 1;
 	required bytes signature = 2;
@@ -111,5 +102,4 @@ message NoiseCertificate {
 		required string subject = 4;
 		required bytes key = 5;
 	}
-	
 }
