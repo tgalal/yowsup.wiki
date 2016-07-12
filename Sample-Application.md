@@ -215,3 +215,5 @@ Now make sure Yowsup is in your python path and execute
 
 Once it outputs "Logged In", send messages from your phone and watch them being echoed back!
 For a fully working example checkout **/yowsup/demos/echoclient**
+
+See this link if you have YowAxolotlLayer import error: https://github.com/tgalal/yowsup/issues/1611
