@@ -219,18 +219,25 @@ For a fully working example checkout **/yowsup/demos/echoclient**
 ### Feedback from a newbie that got here
 
 Hi, I got to this page looking for a quick way to start, so I thought to share my experience so others will have it easier.
+
 Working on a mac.
+
 Install everything using pip like it says on the main page, but ALSO install using sudo python setup.py install. It doesn't say that explicitly on the main page, a bit confusing.
+
 Then, run yowsup-cli from the terminal to get a password for your phone number. Should look something like this:
-yowsup-cli registration --requestcode sms --phone 972500000000 --cc 972
+
+```yowsup-cli registration --requestcode sms --phone 972500000000 --cc 972```
+
 That will send you an SMS.
-yowsup-cli registration --register xxx-xxx --phone 972500000000 --cc 972
+
+```yowsup-cli registration --register xxx-xxx --phone 972500000000 --cc 972```
+
 That will register using the code you got using SMS.
 
 Then, get layer.py and stack.py from /yowsup/demos/echoclient . The layer.py on this page seems to be outdated. stack.py doesn't seem to be necessary.
 
-Then, use the code from the following post as run.py:
- https://github.com/tgalal/yowsup/issues/1611
+Then, use the code from the [following post](https://github.com/tgalal/yowsup/issues/1611) as run.py:
+
 This will fix a YowAxolotlLayer import error that the run.py in this page has. Don't forget to set your phone and password that you got from the registration process.
 
 Run python run.py once, it will say something about keys or something and then quit. Run it again, and the echo should now work.
