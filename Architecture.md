@@ -54,24 +54,30 @@ Now let's analyze the stack in the figure.
 
 ##### YowNetworkLayer
 
-Responsible for reading incoming data from the server, and writing data to it. It expects data from `YowStanzaRegulatorLayer` of type `bytearray`.
+Responsible for reading (receiving) incoming data from the server, and writing (sending) data to it.
+
+When sending, it expects data from `YowStanzaRegulatorLayer` of type `bytearray`.
 
 
 ##### YowStanzaRegulatorLayer
 
-This layer buffers the data it gets from `YowNetworkLayer` until it has enough bytes to form a stanza. And then it passes to `YowCryptLayer` bytearray containing bytes representing exactly 1 stanza at a time. For data coming from `YowCryptLayer` it just passes them through to `YowNetworkLayer` without any alteration
+When receiving, this layer buffers the data it gets from `YowNetworkLayer` until it has enough bytes to form a stanza and then it passes to `YowCryptLayer` bytearray containing bytes representing exactly 1 stanza at a time. 
+
+When sending, data coming from `YowCryptLayer` are just passed through to `YowNetworkLayer` without any alterations.
 
 
 ##### YowCryptLayer
 
-When `YowCryptLayer` gets a bytearray from the `YowStanzaRegulatorLayer`, it _decrypts_ it and passes the decrypted values to the upper `YowCoderLayer`. When it gets data from that `YowCoderLayer`, it _encrypts_ it before passing it downwards to `YowStanzaRegulatorLayer`.
+When receiving, `YowCryptLayer` gets a bytearray from the `YowStanzaRegulatorLayer` and _decrypts_ it and passes the decrypted values to the upper `YowCoderLayer`.
+
+When sending, it gets data from that `YowCoderLayer` and _encrypts_ it before passing it downwards to `YowStanzaRegulatorLayer`.
 
 
 ##### YowCoderLayer
 
-Data arriving at `YowCoderLayer` from the bottom `YowCryptLayer` is decrypted data. It's now `YowCoderLayer`'s job to map those decrypted bytes to meaningful XML stanzas, represented by a `Yowsup` class called `ProtocolTreeNode`. Therefore it passes to whatever layer placed above instaces for `ProtocolTreeNode`.
+When receiving, data arriving at `YowCoderLayer` is decrypted data. It is now `YowCoderLayer`'s job to map those decrypted data to meaningful XML stanzas, represented by a `Yowsup` class called `ProtocolTreeNode`.  It then passes these `ProtocolTreeNode` instances to whatever layer placed above it.
 
-`YowCoderLayer` also expects to get from whatever layers placed on top of it an instance of `ProtocolTreeNode`. And then it takes care of transforming it to bytes before passing it downwards to `YowCryptLayer`.
+When sending, `YowCoderLayer` also expects to get from whatever layers placed on top of it an instance of `ProtocolTreeNode`.  It then takes care of transforming it to bytes before passing it downwards to `YowCryptLayer`.
 
 
 ### Special Layer types:
