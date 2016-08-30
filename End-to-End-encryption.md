@@ -1,6 +1,6 @@
-# Axolotl in yowsup
+# Signal (Protocol) (= Axolotl, previously) in yowsup
 
-Yowsup now implements end-to-end encryption protocol found in [Textsecure](https://github.com/WhisperSystems/TextSecure/), which WhatsApp has [recently adapted](https://whispersystems.org/blog/whatsapp/) in their Android clients, and slowly coming to other platforms. This was achieved by porting [libaxolotl-android](https://github.com/WhisperSystems/libaxolotl-android) library to python ([python-axolotl](https://github.com/tgalal/python-axolotl)) and integrating it with yowsup.
+Yowsup now implements end-to-end encryption protocol found in [Textsecure](https://github.com/WhisperSystems/TextSecure/), which WhatsApp has [recently adapted](https://whispersystems.org/blog/whatsapp/) in their Android clients, and slowly coming to other platforms. This was achieved by porting [libsignal-protocol-java](https://github.com/WhisperSystems/libaxolotl-android) library to python ([python-axolotl](https://github.com/tgalal/python-axolotl)) and integrating it with yowsup.
 
 ## How it works in yowsup
 
