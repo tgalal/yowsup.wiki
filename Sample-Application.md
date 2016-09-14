@@ -170,6 +170,12 @@ if __name__==  "__main__":
 
 #### run.py II
 
+Remark (added 2016-09-xx): Please note that the following is a bit out-dated.
+It is noted that at least one should update according to
+the commit ["Split up axolotl into 3 layers"]
+(https://github.com/tgalal/yowsup/commit/8cb3a84dc100ad7d688650d3db9e7ebafaddc3a7)
+
+
 We can simplify this even more by using predefined stacks
 
 ```python
