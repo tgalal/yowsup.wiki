@@ -6,6 +6,10 @@ Yowsup now implements end-to-end encryption protocol found in [Textsecure](https
 
 Because of the [layer-architecture](https://github.com/tgalal/yowsup/wiki/Yowsup-2.0-Architecture) in yowsup, it was easy to just snap in a new axolotl layer, without any of the other layers knowing/caring about the existence of this feature. 
 
+Remark(added 2016-09-xx): Please note that by now, the Axolotl Layer becomes Axolotl Layer**s**.
+(Ref: ["Split up axolotl into 3 layers"](https://github.com/tgalal/yowsup/commit/8cb3a84dc100ad7d688650d3db9e7ebafaddc3a7))
+
+
 ![axolotl_layer_placement](http://s21.postimg.org/mqmrj5z5j/axolotl_layer.png)
 
 The layer intercepts incoming and outgoing messages, and handles the following:
