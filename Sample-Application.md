@@ -25,7 +25,7 @@ For a project to use Yowsup, it needs to integrate itself as a layer in the Yows
 
 #### layer.py I
 
-Because we know the layer is going to be placed in the stack directly above the protocol layers, we know it's going to receive data of type ProtocolEntity. However, since we are only looking for incoming messages, we can filter those by checking the return value of 'protocolEntity.getTag()`. And then we let the 'onMessage' method take over.
+Because we know the layer is going to be placed in the stack directly above the protocol layers, we know it's going to receive data of type ProtocolEntity. However, since we are only looking for incoming messages, we can filter those by checking the return value of ```protocolEntity.getTag()```. And then we let the ```onMessage``` method take over.
 
 To send the message back we create a TextMessageProtocolEntity object and send it to the layer below using 'toLower' method.
 
