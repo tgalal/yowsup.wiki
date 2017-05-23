@@ -63,7 +63,7 @@ yowsup-cli registration --register 123456 --phone 49XXXXXXXX --cc 49
 ```
 
 
-###yowsup-cli demos
+### yowsup-cli demos
 ```
 $ yowsup-cli demos --help
 
