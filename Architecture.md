@@ -111,7 +111,7 @@ When you subclass `YowInterfaceLayer`, you can then make use this decorator
 ```python
 @ProtocolEntityCallback("message")
 def onMessage(messageProtocolEntity):
-    '''do stuff''''
+    '''do stuff'''
 ```
 
 This basically means, whenever your layer receives data (instances of `ProtocolEntity`), if this object's `getTag` method returned "message", the `onMessage` method will be automatically invoked with this object passed as an argument.
