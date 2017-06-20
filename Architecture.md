@@ -94,7 +94,7 @@ A protocol layer in Yowsup that expects `ProtocolTreeNode` from the layer below,
 
 A protocol entity is a mapping from the generic `ProtocolTreeNode` XML representation to a real object with attributes representing the stanza.
 
-For example, `TextMessageProtocolEntity` provides you with methods like `getBody` that directy returns the message body instance for getting your hands dirty with XML nodes traversing.
+For example, `TextMessageProtocolEntity` provides you with methods like `getBody` that directly returns the message body instance for getting your hands dirty with XML nodes traversing.
 
 For each type of an XML stanza there should be implemented an associated `ProtocolEntity` subclass.
 
