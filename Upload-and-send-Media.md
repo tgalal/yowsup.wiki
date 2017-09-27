@@ -1,12 +1,12 @@
 You can send Image, Video, Audio to your WhatsApp contacts (at the moment yowsup supports image only, rest are WIP). Here is how to do so:
 
-#In short:
+# In short
 
 - Request upload URL from WhatsApp
 - Use MediaUploaded to upload data to this URL
 - Send media to contact
 
-#Details:
+# Details
 ## Request upload URL from WhatsApp
 
 First step is request a URL to upload the media to. To do so you need to send an Iq message to WhatsApp  via **RequestUploadIqProtocolEntity**. 
