@@ -3,13 +3,16 @@ yowsup-cli is a command line interface to Yowsup library.
 It provides you with the options of registration, reading/sending messages, and even engaging in an interactive conversation.
 
 <a id="requirements" />
+
 ## Requirements
+
  * python 2.6+
  * [python-dateutil](http://labix.org/python-dateutil)
  * [argparse](http://code.google.com/p/argparse/) for python < 2.7
  * [libxml2](http://www.xmlsoft.org/python.html) only if using --v1 flag
 
 <a id="usage" />
+
 ## Usage
 
 	usage: yowsup-cli [-h] [-l | -s <phone> <message> | -i <phone>] [-w] [-a] [-k]
@@ -73,7 +76,9 @@ It provides you with the options of registration, reading/sending messages, and 
 		                Example: ./yowsup-cli --decodestring
 		                112,61,100,123,114,103,96,114,99,99,61,125,118,103
 <a id="config" />
+
 ## Your Login Credentials
+
 Whatsapp protocol is basically a modified version of XMPP. It uses JID and password for login. Your JID is the phone number you registered with, which is a combination of your phone number and country code. In older versions of Whatsapp, your password was generated from your phone's IMEI in case of Nokia or Android, or from your phone's Wlan MAC Address in case of iOS. yowsup-cli is able to generate the same exact password used by your phone's Whatsapp client for login, which makes you able to login using yowsup-cli and send and receive messages without affecting your Whatsapp's setup on phone.
 You should save these info in a text file, in the following format:
 
