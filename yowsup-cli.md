@@ -40,8 +40,7 @@ Configuration options:
   -p PHONE, --phone PHONE
                         Your full phone number including the country code you
                         defined in 'cc', without preceeding '+' or '00'
-  -C CC, --cc CC        Country code. See http://www.ipipi.com/help/telephone-
-                        country-codes.htm. This is now required
+  -C CC, --cc CC        Country code. See https://www.countrycode.org. This is now required
 
 Modes:
   -r (sms|voice), --requestcode (sms|voice)
