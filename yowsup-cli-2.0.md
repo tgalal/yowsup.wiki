@@ -59,7 +59,7 @@ Example:
 
 ```
 yowsup-cli registration --requestcode sms --phone 49XXXXXXXX --cc 49 --mcc 123 --mnc 456 --env android
-yowsup-cli registration --register 123456 --phone 49XXXXXXXX --cc 49  
+yowsup-cli registration --register 123456 --phone 49XXXXXXXX --cc 49 --env android
 ```
 
 
