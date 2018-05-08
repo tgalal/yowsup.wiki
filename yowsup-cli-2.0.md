@@ -62,6 +62,9 @@ yowsup-cli registration --requestcode sms --phone 49XXXXXXXX --cc 49 --mcc 123 -
 yowsup-cli registration --register 123456 --phone 49XXXXXXXX --cc 49 --env android
 ```
 
+Note:
+
+If you use the yowsup-cli command for registration of a new number, you run the risk of being black-listed by WhatsApp after sending your first message. To avoid this, register using an actual mobile device with WhatsApp installed, send a few messages, and then to be safe wait for 12-24 hours before removing your WhatsApp installation and registering the same number using the yowsup-cli as above. See [issue 2482](https://github.com/tgalal/yowsup/issues/2482) for reference.
 
 ### yowsup-cli demos
 ```
