@@ -170,12 +170,6 @@ if __name__==  "__main__":
 
 #### run.py II
 
-Remark (added 2016-09-xx): Please note that the following is a bit out-dated.
-It is noted that at least one should update according to
-the commit ["Split up axolotl into 3 layers"]
-(https://github.com/tgalal/yowsup/commit/8cb3a84dc100ad7d688650d3db9e7ebafaddc3a7)
-
-
 We can simplify this even more by using predefined stacks
 
 ```python
@@ -191,7 +185,7 @@ from yowsup.stacks import YowStack
 from yowsup.common import YowConstants
 from yowsup.layers import YowLayerEvent
 from yowsup.stacks import YowStack, YOWSUP_CORE_LAYERS
-from yowsup.layers.axolotl                     import YowAxolotlLayer
+from yowsup.layers.axolotl                     import AxolotlControlLayer, AxolotlSendLayer, AxolotlReceivelayer
 from yowsup.env import YowsupEnv
 
 
@@ -201,7 +195,9 @@ if __name__==  "__main__":
     layers = (
         EchoLayer,
         YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer,
-                          YowAckProtocolLayer]), YowAxolotlLayer
+                          YowAckProtocolLayer]),
+        AxolotlControlLayer,
+        YowParallelLayer((AxolotlSendLayer, AxolotlReceivelayer)),
     ) + YOWSUP_CORE_LAYERS
 
     stack = YowStack(layers)
