@@ -19,9 +19,7 @@ The layer intercepts incoming and outgoing messages, and handles the following:
 - Establishing sessions and fetching prekeybundle for a recipient with no session when you send a message to them.
 - Transforming outgoing message data from upper layers into encrypted prewhispermessages/ whispermessages before sending them, depending on current session state.
 - Transforming the incoming encrypted prewhispermessages/whispermessages into plaintext for upper layers to handle normally.
-- Acting as a pass-through layer for recipients who don't support encryption yet.
 
 ### Notes:
 
 - Session data is stored in '.yowsup/YOUR_PHONE/axolotl.db' found in your user directory.
-- To completely disable E2E encryption, just don't add axolotl-layer to your stack
