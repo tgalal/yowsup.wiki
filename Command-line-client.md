@@ -14,10 +14,6 @@ Then start yowsup cli client by running the following:
 ```
 yowsup-cli demos --yowsup --config /path/to/config
 ```
-or
-```
-yowsup-cli demos --yowsup --login phone:b64password
-```
 You can also add '--debug' switch if you'd like to output debug data
 
 And then you get this:
