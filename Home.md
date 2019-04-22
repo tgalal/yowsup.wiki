@@ -6,7 +6,7 @@ Here is what you need to read to get started with Yowsup (Or quickly [jump to in
 
  * **[Yowsup's architecture](https://github.com/tgalal/yowsup/wiki/Architecture)**
  * **[Create a sample app](https://github.com/tgalal/yowsup/wiki/Sample-Application)**
- * **[yowsup-cli](https://github.com/tgalal/yowsup/wiki/yowsup-cli-2.0)**
+ * **[yowsup-cli](https://github.com/tgalal/yowsup/wiki/yowsup-cli)**
 
 #### Installation
  - Requires Python 2.6-3.7
