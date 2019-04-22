@@ -1,1 +1,0 @@
-Checkout [yowsup-microservice](https://github.com/EliasKotlyar/yowsup-microservice) to have an easy to use API for sending/receiving Messages.
