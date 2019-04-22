@@ -159,7 +159,7 @@ if __name__==  "__main__":
     stackBuilder = YowStackBuilder()
 
     stack = stackBuilder\
-        .pushDefaultLayers(True)\
+        .pushDefaultLayers()\
         .push(EchoLayer)\
         .build()
 
