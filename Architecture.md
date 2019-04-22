@@ -2,12 +2,8 @@
 
 ### Stacks and Layers
 
-![alt core_stack](http://imageshack.com/a/img661/7022/oAur1d.png)
-
-
-A running Yowsup app is a stack of several layers. The previous figure is a breakdown of the core Yowsup stack. A layer is a bidirectional channel that transforms the data passing through it before passing it to underlying or the above layer.
-Before analyzing the above stack, here are a few things you should get introduced to first:
-
+A running Yowsup app is a stack of several layers. A layer is a bidirectional channel that transforms the data passing through it before passing it to underlying or the above layer.
+Here are a few things you should get introduced to:
 
 ##### YowLayer
 
@@ -58,26 +54,11 @@ Responsible for reading (receiving) incoming data from the server, and writing (
 
 When sending, it expects data from `YowStanzaRegulatorLayer` of type `bytearray`.
 
-
-##### YowStanzaRegulatorLayer
-
-When receiving, this layer buffers the data it gets from `YowNetworkLayer` until it has enough bytes to form a stanza and then it passes to `YowCryptLayer` bytearray containing bytes representing exactly 1 stanza at a time. 
-
-When sending, data coming from `YowCryptLayer` are just passed through to `YowNetworkLayer` without any alterations.
-
-
-##### YowCryptLayer
-
-When receiving, `YowCryptLayer` gets a bytearray from the `YowStanzaRegulatorLayer` and _decrypts_ it and passes the decrypted values to the upper `YowCoderLayer`.
-
-When sending, it gets data from that `YowCoderLayer` and _encrypts_ it before passing it downwards to `YowStanzaRegulatorLayer`.
-
-
 ##### YowCoderLayer
 
 When receiving, data arriving at `YowCoderLayer` is decrypted data. It is now `YowCoderLayer`'s job to map those decrypted data to meaningful XML stanzas, represented by a `Yowsup` class called `ProtocolTreeNode`.  It then passes these `ProtocolTreeNode` instances to whatever layer placed above it.
 
-When sending, `YowCoderLayer` also expects to get from whatever layers placed on top of it an instance of `ProtocolTreeNode`.  It then takes care of transforming it to bytes before passing it downwards to `YowCryptLayer`.
+When sending, `YowCoderLayer` also expects to get from whatever layers placed on top of it an instance of `ProtocolTreeNode`.  It then takes care of transforming it to bytes before passing it downwards to `YowNoiseLayer`.
 
 
 ### Special Layer types:
@@ -135,9 +116,9 @@ Yowsup stack also supports parallel layers. That is, several layers at the same 
 
 ```
 YowAuthenticatorLayer, YowMessagesProtocolLayer, YowGroupsProtocolLayer, YowReceiptProtocolLayer, YowPresenceProtocolLayer ..etc
-YowCoderLayer
-YowCryptLayer
-YowStanzaRegulatorLayer
+YowCoderLayer,
+YowNoiseLayer,
+YowNoiseSegmentsLayer,
 YowNetworklayer
 ```
 
