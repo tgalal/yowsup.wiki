@@ -38,7 +38,6 @@ Type /help for available commands
 /groups        create         [subject]                     Create a new group with the specified subject
 /groups        list                                         List all groups you belong to
 /test                                                       halawa              
-/login                        [username] [b64password]      Login to WhatsApp   
 /ib            clean          [dirtyType]                   Send clean dirty    
 /message       broadcast      [numbers] [content]           Broadcast message. numbers should comma separated phone numbers
 /message       send           [number] [content]            Send message to a friend
