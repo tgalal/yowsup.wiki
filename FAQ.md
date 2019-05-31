@@ -11,6 +11,9 @@ TODO
 ### How do get online status of a number?
 TODO
 
+### How do I get user status information?
+TODO
+
 ### How do I change my profile picture?
 TODO
 
