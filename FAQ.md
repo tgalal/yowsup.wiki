@@ -17,9 +17,27 @@ TODO
 ### How do I change my profile picture?
 TODO
 
-### What kind of data does yowsup store?
+### What is a yowsup profile?
 
-### Where does yowsup store data
+A yowsup profile is an internal construct that tracks data and configuration associated to a specific phone number.
+
+### What data is stored for a profile?
+
+- Profile name. A profile name can be different from phone number/login
+- config.json
+- axolotl.db
+
+### Where does yowsup store profile data?
+```
+Win XP (not roaming): C:\Documents and Settings<username>\Application Data\yowsup\yowsup\<profile_name>\
+Win XP (roaming): C:\Documents and Settings<username>\Local Settings\Application Data\yowsup\yowsup\<profile_name>\
+Win 7 (not roaming): C:\Users<username>\AppData\Local\yowsup\yowsup\<profile_name>\
+Win 7 (roaming): C:\Users<username>\AppData\Roaming\yowsup\yowsup\<profile_name>\
+Linux: ~/.config/yowsup/<profile_name>
+MAC OS: ~/Library/Preferences/yowsup/<profile_name>
+```
+
+### What is inside a profile's config.json?
 TODO
 
 ### I'm getting "Waiting for message, this may take a while"
