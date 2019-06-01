@@ -28,17 +28,20 @@ A yowsup profile is an internal construct that tracks data and configuration ass
 - axolotl.db
 
 ### Where does yowsup store profile data?
-```
-Win XP (not roaming): C:\Documents and Settings<username>\Application Data\yowsup\yowsup\<profile_name>\
-Win XP (roaming): C:\Documents and Settings<username>\Local Settings\Application Data\yowsup\yowsup\<profile_name>\
-Win 7 (not roaming): C:\Users<username>\AppData\Local\yowsup\yowsup\<profile_name>\
-Win 7 (roaming): C:\Users<username>\AppData\Roaming\yowsup\yowsup\<profile_name>\
-Linux: ~/.config/yowsup/<profile_name>
-MAC OS: ~/Library/Preferences/yowsup/<profile_name>
-```
+
+- **Win XP (not roaming):** C:\Documents and Settings<username>\Application Data\yowsup\yowsup\<profile_name>\
+- **Win XP (roaming):** C:\Documents and Settings<username>\Local Settings\Application Data\yowsup\yowsup\<profile_name>\
+- **Win 7 (not roaming):** C:\Users<username>\AppData\Local\yowsup\yowsup\<profile_name>\
+- **Win 7 (roaming):** C:\Users<username>\AppData\Roaming\yowsup\yowsup\<profile_name>\
+- **Linux:** ~/.config/yowsup/<profile_name>/
+- **MAC OS:** ~/Library/Preferences/yowsup/<profile_name>/
 
 ### What is inside a profile's config.json?
-TODO
+
+You can obtain the content of your profile's config.json by looking at ```<profile_storage_dir>/config.json``` or by using yowsup-cli:
+```
+yowsup-cli config -pjson -c <profile_name>
+```
 
 ### I'm getting "Waiting for message, this may take a while"
 TODO
