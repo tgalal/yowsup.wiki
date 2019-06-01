@@ -38,7 +38,7 @@ A yowsup profile is an internal construct that tracks data and configuration ass
 
 ### What is inside a profile's config.json?
 
-You can obtain the content of your profile's config.json by looking at ```<profile_storage_dir>/config.json``` or by using yowsup-cli:
+You can obtain the content of your profile's config.json by looking at ```<profile_storage_dir>/config.json``` (see [Where does yowsup store profile data](https://github.com/tgalal/yowsup/wiki/FAQ#where-does-yowsup-store-profile-data)) or by using yowsup-cli:
 ```
 yowsup-cli config -pjson -c <profile_name>
 ```
